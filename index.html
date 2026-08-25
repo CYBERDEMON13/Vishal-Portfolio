@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Charlie Pranesh — Cloud Engineer | AWS Certified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="bootLoader">
+  <div class="boot-inner">
+    <div class="boot-logo">connecting to <b>vishal@cloud-portfolio</b> …</div>
+    <div class="boot-bar-track"><div class="boot-bar-fill" id="bootFill"></div></div>
+    <div class="boot-status"><span id="bootMsg">resolving dns</span><span id="bootPct">0%</span></div>
+  </div>
+  <div class="boot-skip" id="bootSkip">skip →</div>
+</div>
+
+<div id="scrollProgress"></div>
+<div id="cursorRing"></div>
+<div id="cursorDot"></div>
+<div id="spotlight"></div>
+<canvas id="particles"></canvas>
+
+<nav id="dotNav">
+  <a href="#profile" data-label="profile"><span class="dlabel">profile</span><span class="dnode"></span></a>
+  <a href="#skills" data-label="skills"><span class="dlabel">skills</span><span class="dnode"></span></a>
+  <a href="#projects" data-label="projects"><span class="dlabel">projects</span><span class="dnode"></span></a>
+  <a href="#experience" data-label="experience"><span class="dlabel">experience</span><span class="dnode"></span></a>
+  <a href="#certs" data-label="certifications"><span class="dlabel">certifications</span><span class="dnode"></span></a>
+  <a href="#contact" data-label="contact"><span class="dlabel">contact</span><span class="dnode"></span></a>
+</nav>
+
+<div id="paletteOverlay">
+  <div id="palette">
+    <input id="paletteInput" type="text" placeholder="Type a command or jump to a section… (e.g. 'projects', 'resume')" autocomplete="off">
+    <div id="paletteList"></div>
+  </div>
+</div>
+
+
+<header class="topnav">
+  <div class="navrow">
+    <div class="brand"><span class="dot"></span>vishal@cloud-portfolio:~</div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div id="paletteTrigger" role="button" tabindex="0" aria-label="Open command palette"><span>⌘ jump to…</span><kbd>/</kbd></div>
+      <a class="nav-resume js-resume-link" href="resume.pdf" download="Vishal_Charlie_Pranesh_Resume.pdf"><span class="dl-icon">⬇</span> Resume</a>
+      <div class="nav-status"><span class="dot"></span><span class="ns-text">OPEN TO WORK</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="position:relative;">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="wrap hero-grid" style="position:relative; z-index:2;">
+    <div class="reveal in">
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="r"></span><span class="y"></span><span class="g"></span>
+          <span class="path">bash — 80×6</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div class="term-line"><span class="prompt">root@vishal</span>:<span class="path2">~</span>$ <span id="typeTarget"></span><span class="caret"></span></div>
+        </div>
+      </div>
+
+      <h1 class="hero-name">Vishal Charlie Pranesh</h1>
+      <div class="hero-role">// AWS Certified Cloud Practitioner — Cloud Infrastructure &amp; Automation</div>
+      <p class="hero-desc">I build cloud systems that <b>fail loudly in staging and stay silent in production</b>. AWS Certified, and fluent across Terraform, Docker/Kubernetes, and CI/CD — turning manual ops into infrastructure that ships, scales, and watches its own back.</p>
+
+      <div class="hero-badges">
+        <div class="badge">📍 <b>Coimbatore, IN</b></div>
+        <div class="badge">🎓 <b>AWS Certified</b> Cloud Practitioner</div>
+        <div class="badge">⚡ <b>Zero-downtime</b> mindset</div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-resume js-resume-link" href="resume.pdf" download="Vishal_Charlie_Pranesh_Resume.pdf"><span class="dl-icon">⬇</span> Download résumé</a>
+        <a href="#projects" class="btn btn-ghost">View deployed stacks →</a>
+      </div>
+    </div>
+
+    <div class="reveal in archwrap">
+      <svg class="archmap" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Animated diagram of Vishal connected to AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, Python and Linux">
+        <defs>
+          <radialGradient id="centerGrad" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#132538"/>
+            <stop offset="100%" stop-color="#0E1A2C"/>
+          </radialGradient>
+        </defs>
+
+        <!-- links -->
+        <g>
+          <path id="p0" class="link-line" d="M400,145 L400,400"/>
+          <path id="p1" class="link-line" d="M580.3,219.7 L400,400"/>
+          <path id="p2" class="link-line" d="M655,400 L400,400"/>
+          <path id="p3" class="link-line" d="M580.3,580.3 L400,400"/>
+          <path id="p4" class="link-line" d="M400,655 L400,400"/>
+          <path id="p5" class="link-line" d="M219.7,580.3 L400,400"/>
+          <path id="p6" class="link-line" d="M145,400 L400,400"/>
+          <path id="p7" class="link-line" d="M219.7,219.7 L400,400"/>
+        </g>
+
+        <!-- traveling pulses -->
+        <g>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s"><mpath href="#p0" xlink:href="#p0"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.4s"><mpath href="#p1" xlink:href="#p1"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="2.9s" repeatCount="indefinite" begin="0.8s"><mpath href="#p2" xlink:href="#p2"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#p3" xlink:href="#p3"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.1s" repeatCount="indefinite" begin="0.2s"><mpath href="#p4" xlink:href="#p4"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.7s" repeatCount="indefinite" begin="1.5s"><mpath href="#p5" xlink:href="#p5"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.0s" repeatCount="indefinite" begin="0.6s"><mpath href="#p6" xlink:href="#p6"/></animateMotion></circle>
+          <circle class="pulse" r="3.6"><animateMotion dur="3.5s" repeatCount="indefinite" begin="1.0s"><mpath href="#p7" xlink:href="#p7"/></animateMotion></circle>
+        </g>
+
+        <!-- orbit nodes -->
+        <g class="node-group"><circle class="ping-ring" cx="400" cy="145" r="42"/><circle class="node-circle" cx="400" cy="145" r="42"/><text class="node-label" x="400" y="150" text-anchor="middle">AWS</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="580.3" cy="219.7" r="42"/><circle class="node-circle" cx="580.3" cy="219.7" r="42"/><text class="node-label" x="580.3" y="224.7" text-anchor="middle">AZURE</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="655" cy="400" r="42"/><circle class="node-circle" cx="655" cy="400" r="42"/><text class="node-label" x="655" y="405" text-anchor="middle">DOCKER</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="580.3" cy="580.3" r="42"/><circle class="node-circle" cx="580.3" cy="580.3" r="42"/><text class="node-label" x="580.3" y="585.3" text-anchor="middle">K8S</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="400" cy="655" r="42"/><circle class="node-circle" cx="400" cy="655" r="42"/><text class="node-label" x="400" y="660" text-anchor="middle">TERRAFORM</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="219.7" cy="580.3" r="42"/><circle class="node-circle" cx="219.7" cy="580.3" r="42"/><text class="node-label" x="219.7" y="585.3" text-anchor="middle">JENKINS</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="145" cy="400" r="42"/><circle class="node-circle" cx="145" cy="400" r="42"/><text class="node-label" x="145" y="405" text-anchor="middle">PYTHON</text></g>
+        <g class="node-group"><circle class="ping-ring" cx="219.7" cy="219.7" r="42"/><circle class="node-circle" cx="219.7" cy="219.7" r="42"/><text class="node-label" x="219.7" y="224.7" text-anchor="middle">LINUX</text></g>
+
+        <!-- center node -->
+        <circle class="center-circle" cx="400" cy="400" r="78"/>
+        <text class="center-label" x="400" y="396">VCP</text>
+        <text class="center-sub" x="400" y="414">i-devops-01</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap" style="position:relative; z-index:2;">
+    <div class="stat-strip reveal">
+      <div class="stat-cell">
+        <div class="stat-num" data-count="90"><span></span><span class="suffix">/100</span></div>
+        <div class="stat-label">Peak domain authority</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" data-count="50"><span></span><span class="suffix">+</span></div>
+        <div class="stat-label">Quality backlinks shipped</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" data-count="3"><span></span><span class="suffix">stacks</span></div>
+        <div class="stat-label">Cloud projects deployed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" data-count="8"><span></span><span class="suffix">+</span></div>
+        <div class="stat-label">Tools in active rotation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wrap"><svg class="signal-divider" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--border-soft)" stroke-width="1"/><path class="sig-anim" d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--cyan)" stroke-width="1.4" stroke-dasharray="14 900" stroke-linecap="round"/></svg></div>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="eyebrow">EC2::INSTANCE</div>
+    <h2 class="section-title reveal">The compute behind the console</h2>
+    <p class="section-sub reveal">One instance, fully provisioned: a cybersecurity-minded CS undergraduate who found his groove in cloud infrastructure — and never scaled back down.</p>
+
+    <div class="instance-grid reveal">
+      <div class="instance-photo">
+        <img src="profile.jpg" alt="Portrait of Vishal Charlie Pranesh">
+        <div class="ig-status"><span class="dot"></span>instance running</div>
+        <div class="instance-id">id: i-0vishal2027cloud</div>
+      </div>
+
+      <div class="instance-meta">
+        <table class="meta-table">
+          <tr><td>region</td><td>ap-south-1 · Coimbatore, Tamil Nadu, IN</td></tr>
+          <tr><td>role</td><td>Cloud Computing Enthusiast</td></tr>
+          <tr><td>education</td><td>B.Sc Computer Science with Cybersecurity, 2024–2027 (Pursuing) · CGPA 7.83</td></tr>
+          <tr><td>certification</td><td><span class="tag-ok">✓ AWS Certified Cloud Practitioner</span></td></tr>
+          <tr><td>languages</td><td>English, Tamil</td></tr>
+          <tr><td>contact</td><td>vishalcharlie13@gmail.com · +91 76958-35783</td></tr>
+        </table>
+        <p class="instance-bio">Cloud-focused Computer Science enthusiast with hands-on experience managing Linux-based systems, containerized workloads, and infrastructure as code across AWS and Azure. Scripts automation in Shell and Python, ships CI/CD pipelines with Jenkins and GitHub Actions, and keeps an eye on system health with Prometheus and Grafana. Quick learner, collaborative, and genuinely enjoys making infrastructure boring — in the best way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">IAM::PERMISSIONS</div>
+    <h2 class="section-title reveal">Full-stack clearance</h2>
+    <p class="section-sub reveal">Six policies, zero blind spots — from bare-metal Linux to fully managed cloud, provisioned to observed.</p>
+
+    <div class="skills-grid">
+      <div class="policy-card reveal tilt shine">
+        <div class="policy-head"><div class="policy-icon">☁</div><div class="policy-name">CloudPlatformsFullAccess</div></div>
+        <div class="chip-row">
+          <span class="chip">EC2</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">VPC</span><span class="chip">Lambda</span><span class="chip">EKS</span><span class="chip">ECS</span><span class="chip">ECR</span><span class="chip">CloudWatch</span><span class="chip">Azure</span>
+        </div>
+      </div>
+      <div class="policy-card reveal tilt shine">
+        <div class="policy-head"><div class="policy-icon">⎇</div><div class="policy-name">InfraAsCodePolicy</div></div>
+        <div class="chip-row">
+          <span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">Infrastructure Composer</span>
+        </div>
+      </div>
+      <div class="policy-card reveal tilt shine">
+        <div class="policy-head"><div class="policy-icon">⟳</div><div class="policy-name">CICDPipelineAccess</div></div>
+        <div class="chip-row">
+          <span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">GitLab</span><span class="chip">AWS CodePipeline</span>
+        </div>
+      </div>
+      <div class="policy-card reveal tilt shine">
+        <div class="policy-head"><div class="policy-icon">▣</div><div class="policy-name">ContainerOrchestration</div></div>
+        <div class="chip-row">
+          <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS EKS</span><span class="chip">AWS ECS</span><span class="chip">AWS ECR</span>
+        </div>
+      </div>
+      <div class="policy-card reveal tilt shine">
+        <div class="policy-head"><div class="policy-icon">◉</div><div class="policy-name">ObservabilityReadWrite</div></div>
+        <div class="chip-row">
+          <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">CloudWatch</span><span class="chip">SNS alerting</span>
+        </div>
+      </div>
+      <div class="policy-card reveal tilt shine">
+        <div class="policy-head"><div class="policy-icon">&gt;_</div><div class="policy-name">ScriptingAndSystems</div></div>
+        <div class="chip-row">
+          <span class="chip">Linux Admin</span><span class="chip">Shell</span><span class="chip">Python</span><span class="chip">Networking</span><span class="chip">HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wrap"><svg class="signal-divider" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--border-soft)" stroke-width="1"/><path class="sig-anim" d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--cyan)" stroke-width="1.4" stroke-dasharray="14 900" stroke-linecap="round"/></svg></div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">S3::DEPLOYED-STACKS</div>
+    <h2 class="section-title reveal">Shipped, monitored, still running</h2>
+    <p class="section-sub reveal">Not prototypes — provisioned infrastructure with alerting, automation, and cost governance built in from commit one.</p>
+
+    <div class="stack-list">
+      <div class="stack-card reveal tilt shine" tabindex="0">
+        <div>
+          <div class="stack-top">
+            <div class="stack-title">Server Health Monitoring System</div>
+            <span class="status-pill"><span class="dot"></span>deployed</span>
+          </div>
+          <p class="stack-desc">Real-time visibility into system health, with alerts firing before anyone has to ask "is it down?"</p>
+          <ul class="stack-bullets">
+            <li>Built on EC2 and CloudWatch to track CPU usage and system metrics, mirroring day-to-day Linux system administration.</li>
+            <li>Configured SNS for automated email alerting on high-CPU events, cutting time-to-detect on operational issues.</li>
+            <li>Provisioned as code with AWS Infrastructure Composer and CloudFormation for repeatable environment setup.</li>
+          </ul>
+        </div>
+        <div class="stack-badges">
+          <span class="chip">EC2</span><span class="chip">CloudWatch</span><span class="chip">SNS</span><span class="chip">CloudFormation</span>
+        </div>
+      </div>
+
+      <div class="stack-card reveal tilt shine" tabindex="0">
+        <div>
+          <div class="stack-top">
+            <div class="stack-title">Cloud Governance &amp; Cost Control Engine</div>
+            <span class="status-pill"><span class="dot"></span>deployed</span>
+          </div>
+          <p class="stack-desc">A serverless FinOps system that watches the bill so budgets don't get watched the hard way.</p>
+          <ul class="stack-bullets">
+            <li>Architected on Lambda, EventBridge, Cost Explorer, DynamoDB, S3 and SNS to automate anomaly detection and budget-breach alerting.</li>
+            <li>Applied infrastructure-as-code and event-driven design to streamline provisioning and cut manual overhead.</li>
+          </ul>
+        </div>
+        <div class="stack-badges">
+          <span class="chip">Lambda</span><span class="chip">EventBridge</span><span class="chip">DynamoDB</span><span class="chip">Cost Explorer</span>
+        </div>
+      </div>
+
+      <div class="stack-card reveal tilt shine" tabindex="0">
+        <div>
+          <div class="stack-top">
+            <div class="stack-title">Mini Projects</div>
+            <span class="status-pill"><span class="dot"></span>deployed</span>
+          </div>
+          <ul class="stack-bullets">
+            <li>Deployed a website through a CI/CD pipeline in GitHub Actions; hosted a calculator app locally with Docker.</li>
+            <li>Built a Text-to-Speech converter using AWS Polly, and an image recognition tool using AWS Rekognition.</li>
+          </ul>
+        </div>
+        <div class="stack-badges">
+          <span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Polly</span><span class="chip">Rekognition</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">CODEPIPELINE::HISTORY</div>
+    <h2 class="section-title reveal">Every run logged, every stage passed</h2>
+    <p class="section-sub reveal">A short build history — high-signal work, measurable outcomes, no failed deploys.</p>
+
+    <div class="pipeline">
+      <div class="pipe-stage reveal">
+        <div class="pipe-stage-tag">STAGE 01 — COMPLETED</div>
+        <div class="pipe-role">SEO Intern, RankUHigher</div>
+        <div class="pipe-meta">Internship · 3-month run</div>
+        <div class="pipe-log">
+          <ul>
+            <li>Executed off-page SEO campaigns, building 50+ quality backlinks and lifting domain authority from 70 to 90.</li>
+            <li>Compiled weekly and monthly performance reports, turning data into recommendations for the core team.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wrap"><svg class="signal-divider" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--border-soft)" stroke-width="1"/><path class="sig-anim" d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--cyan)" stroke-width="1.4" stroke-dasharray="14 900" stroke-linecap="round"/></svg></div>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">CLOUDWATCH::ALARMS-CLEARED</div>
+    <h2 class="section-title reveal">Checkpoints passed</h2>
+    <p class="section-sub reveal">Formal proof points on the road to production-grade cloud skills — every alarm cleared, nothing left flagged.</p>
+
+    <div class="cert-grid">
+      <div class="cert-card reveal tilt shine">
+        <div class="cert-icon">☁</div>
+        <div>
+          <div class="cert-name">AWS Certified Cloud Practitioner</div>
+          <div class="cert-org">Amazon Web Services</div>
+          <span class="cert-year">✓ Certified</span>
+        </div>
+      </div>
+      <div class="cert-card reveal tilt shine">
+        <div class="cert-icon">▣</div>
+        <div>
+          <div class="cert-name">AWS: Compute, Storage and Containers</div>
+          <div class="cert-org">Coursera</div>
+          <span class="cert-year">✓ Certified</span>
+        </div>
+      </div>
+      <div class="cert-card reveal tilt shine">
+        <div class="cert-icon">◈</div>
+        <div>
+          <div class="cert-name">Google Cloud Fundamentals: Core Infrastructure</div>
+          <div class="cert-org">Google Cloud</div>
+          <span class="cert-year">✓ Certified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education-sec">
+  <div class="wrap">
+    <div class="eyebrow">RDS::EDUCATION</div>
+    <h2 class="section-title reveal">Education record</h2>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">Bachelor of Computer Science with Cybersecurity</div>
+        <div class="edu-school">Rathinam Global Deemed to Be University · CGPA 7.83</div>
+      </div>
+      <div class="edu-years">2024 — 2027 · Pursuing</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-wrap"><svg class="signal-divider" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--border-soft)" stroke-width="1"/><path class="sig-anim" d="M0,16 L520,16 L545,5 L565,27 L585,16 L1200,16" fill="none" stroke="var(--cyan)" stroke-width="1.4" stroke-dasharray="14 900" stroke-linecap="round"/></svg></div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div class="contact-eyebrow"><span class="dot"></span>ROUTE53::ENDPOINT · 200 OK</div>
+      <h2 class="contact-title">Let's provision something together.</h2>
+      <p class="contact-sub">Open to Cloud Engineer and DevOps roles. Grab the full spec below, or reach out directly — fastest response is email, usually within a day.</p>
+      <div class="contact-links">
+        <a class="btn btn-resume js-resume-link" href="resume.pdf" download="Vishal_Charlie_Pranesh_Resume.pdf"><span class="dl-icon">⬇</span> Download résumé (PDF)</a>
+        <a class="btn btn-primary" id="emailBtn" href="mailto:vishalcharlie13@gmail.com" style="position:relative;">✉ vishalcharlie13@gmail.com<span class="copy-toast" id="copyToast">copied ✓</span></a>
+      </div>
+      <div class="contact-links" style="margin-top:12px;">
+        <a class="btn btn-ghost" href="https://linkedin.com/in/vishalcharlie" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/CYBERDEMON13" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="tel:+917695835783">+91 76958-35783</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">root@vishal:~$ echo "<span class="foot-status">build passed — deployed with intent.</span>"</div>
+</footer>
+
+<div id="statusFab"><span class="dot"></span>All systems operational</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
